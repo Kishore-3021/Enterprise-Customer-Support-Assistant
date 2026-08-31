@@ -1,0 +1,50 @@
+cd "C:\Users\krave\OneDrive\Desktop\enterprise_support_rag"
+
+@"
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Environment variables (important - contains secrets)
+.env
+.env.local
+.env.*
+
+# Vector store / index files (can be large)
+vector_store/
+*.faiss
+*.pkl
+
+# Streamlit
+.streamlit/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+"@ | Out-File -Encoding utf8 .gitignore

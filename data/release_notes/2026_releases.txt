@@ -1,0 +1,48 @@
+# Product Release Notes 2026
+
+## Version 4.8.0 - July 15, 2026
+### New Features
+- Introduced AI-powered anomaly detection in dashboards
+- Added support for custom branding (logo + colors) on Enterprise plan
+- New bulk user import via CSV with validation preview
+
+### Improvements
+- Dashboard load time reduced by ~30% for reports with >100k rows
+- Improved SSO error messages for easier troubleshooting
+- API now returns more detailed rate-limit headers
+
+### Known Issues
+- Custom branding may not apply correctly on mobile Safari (fix planned for 4.8.1)
+- Anomaly detection currently supports only numeric metrics
+
+### Breaking Changes
+- None
+
+## Version 4.7.2 - June 3, 2026
+### Bug Fixes
+- Fixed issue where password reset emails were delayed by up to 15 minutes
+- Resolved intermittent 500 errors when exporting very large PDFs
+- Corrected permission check that prevented some Editors from sharing dashboards
+
+### Improvements
+- Increased default API timeout from 30s to 60s for Enterprise customers
+
+## Version 4.7.0 - May 12, 2026
+### New Features
+- Launched new "Workspaces" feature for better multi-team organization
+- Added webhook support for data import completion events
+- Introduced dark mode for the entire platform
+
+### Improvements
+- Search across dashboards is now significantly faster
+- Better handling of timezone conversions in scheduled reports
+
+### Known Issues
+- Workspaces migration for accounts with >500 dashboards may take several hours
+- Dark mode does not yet apply to embedded dashboards
+
+## Version 4.6.1 - April 8, 2026
+### Bug Fixes
+- Fixed SSO redirect loop that occurred with certain Okta configurations
+- Corrected calculation error in usage-based billing for overage charges
+- Resolved crash when uploading Parquet files larger than 1GB

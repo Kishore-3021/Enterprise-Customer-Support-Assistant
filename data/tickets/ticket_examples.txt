@@ -1,0 +1,44 @@
+# Historical Solved Support Tickets (Anonymized)
+
+## Ticket #48291 - Password Reset Not Working
+**Date:** 2026-03-12
+**Customer:** Acme Corp
+**Issue:** User tried password reset multiple times but never received the email.
+**Root Cause:** The user's email was listed under an old alias that was no longer monitored. The primary email in the profile was outdated.
+**Resolution:** Admin updated the primary email address in the user profile. Password reset email was resent successfully. Advised customer to keep profile emails current.
+**Tags:** password-reset, email, account
+
+## Ticket #49103 - Dashboard Timeout
+**Date:** 2026-04-02
+**Customer:** Globex Inc
+**Issue:** Executive dashboard timing out after 60 seconds for the last 7 days of data.
+**Root Cause:** A new calculated field was performing a heavy cross-join without proper filters.
+**Resolution:** Optimized the calculated field and added a data source filter. Also recommended switching the dashboard to a scheduled extract for better performance. Timeout resolved.
+**Tags:** performance, dashboard, timeout
+
+## Ticket #50337 - SSO Login Loop
+**Date:** 2026-05-18
+**Customer:** Initech
+**Issue:** After successful SSO authentication, users were stuck in a redirect loop.
+**Root Cause:** The ACS URL configured in Okta had a trailing slash mismatch with the value expected by our platform.
+**Resolution:** Updated the ACS URL in Okta to remove the trailing slash. All users able to log in successfully after the change. Added this common issue to the SSO setup checklist.
+**Tags:** sso, login, okta, configuration
+
+## Ticket #51204 - API Rate Limit Errors
+**Date:** 2026-06-09
+**Customer:** Umbrella Corp
+**Issue:** Integration started receiving 429 errors during peak hours.
+**Root Cause:** Customer was on Professional plan (500 req/min) but their batch job was making ~800 requests/minute.
+**Resolution:** 
+1. Temporarily increased rate limit for 48 hours
+2. Guided customer to implement exponential backoff and use bulk endpoints
+3. Customer upgraded to Enterprise plan for higher permanent limits
+**Tags:** api, rate-limit, integration
+
+## Ticket #52880 - Export Missing Rows
+**Date:** 2026-07-22
+**Customer:** Stark Industries
+**Issue:** CSV export of a large report was missing approximately 15% of rows.
+**Root Cause:** Browser download was interrupted due to network instability. The export job itself completed successfully on the server.
+**Resolution:** Regenerated the export and provided a secure download link instead of browser download. Recommended using the API for large exports going forward.
+**Tags:** export, data, download

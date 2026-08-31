@@ -1,0 +1,47 @@
+# Product FAQ - Enterprise Platform
+
+## Account & Access
+
+Q: How do I reset a user's password?
+A: Go to Admin Console > Users > Select user > Reset Password. An email with a temporary link will be sent. The link expires in 24 hours. For SSO users, password reset must be done through the identity provider.
+
+Q: What are the different user roles?
+A: 
+- Viewer: Read-only access to dashboards and reports
+- Editor: Can create and modify content
+- Admin: Full access including user management and billing
+- Super Admin: Access to system-wide settings and audit logs
+
+Q: How do I enable two-factor authentication (2FA)?
+A: Users can enable 2FA from Profile > Security > Enable 2FA. We support authenticator apps (TOTP) and SMS. Admins can enforce 2FA for all users from Admin Console > Security Settings.
+
+## Billing & Subscription
+
+Q: How is billing calculated?
+A: Billing is based on the number of active users and selected plan (Starter, Professional, Enterprise). Usage beyond plan limits is charged at the overage rate listed in your contract.
+
+Q: Can I change my plan mid-cycle?
+A: Yes. Upgrades take effect immediately. Downgrades take effect at the next billing cycle. Contact support@company.com for custom enterprise plans.
+
+Q: Where can I download invoices?
+A: Admin Console > Billing > Invoices. Invoices are also emailed to the billing contact on file.
+
+## Technical Issues
+
+Q: The dashboard is loading slowly. What should I check?
+A: 
+1. Clear browser cache and cookies
+2. Try a different browser or incognito mode
+3. Check if the issue is specific to one dashboard or all
+4. Verify network connectivity and firewall rules for api.company.com
+5. If the problem persists, collect the browser console logs and open a ticket
+
+Q: How do I export data?
+A: Most reports support CSV and PDF export. For bulk data exports, use the API or contact support for a data dump. Large exports may take several hours and will be delivered via secure link.
+
+Q: What are the API rate limits?
+A: 
+- Starter: 100 requests/minute
+- Professional: 500 requests/minute
+- Enterprise: 2000 requests/minute (custom limits available)
+Rate limit headers are returned with every response.

@@ -1,0 +1,45 @@
+# Troubleshooting Guide - Enterprise Platform
+
+## Login Issues
+
+### Symptom: User cannot log in - "Invalid credentials"
+1. Verify username/email is correct (case insensitive for email)
+2. Check if account is locked after 5 failed attempts (auto-unlocks after 30 minutes)
+3. Confirm the user is not deactivated in Admin Console
+4. For SSO: Ensure the identity provider is correctly configured and the user is provisioned
+5. Clear browser cookies for the domain and try again
+
+### Symptom: Login page keeps redirecting
+- Usually caused by incorrect SSO configuration or cookie issues
+- Check redirect URI in identity provider matches exactly (including trailing slash)
+- Ensure third-party cookies are not blocked if using iframe embedding
+
+## Data Sync Problems
+
+### Symptom: Data not appearing after upload
+1. Confirm the file format is supported (CSV, XLSX, JSON, Parquet)
+2. Check the file size limit (max 500MB per file on Professional, 2GB on Enterprise)
+3. Review the import job status under Data > Import History
+4. Look for validation errors in the job details (common: missing required columns, wrong data types)
+5. If the job succeeded but data is missing, check row-level filters and permissions
+
+### Symptom: Scheduled syncs are failing
+- Verify the source credentials have not expired
+- Check network connectivity from our IP ranges (listed in Admin > Integrations)
+- Review the last error message in the sync job log
+- Increase timeout settings if the source is slow
+
+## Performance Issues
+
+### Symptom: Reports take more than 30 seconds to load
+1. Check if the report is using real-time queries vs cached data
+2. Reduce the date range or add filters
+3. Ensure proper indexes exist on the underlying data source
+4. For large datasets, recommend using scheduled extracts instead of live connections
+5. Contact support with the report ID and approximate data volume if issue continues
+
+### Symptom: API responses are slow
+- Check current rate limit usage
+- Prefer bulk endpoints over many single-item calls
+- Use pagination and field filtering to reduce payload size
+- Consider caching frequent responses on the client side
