@@ -1,95 +1,197 @@
 # Enterprise Customer Support RAG System
 
-An intelligent **multi-source RAG** assistant that helps customer support executives quickly retrieve accurate answers from internal knowledge sources (inspired by real-world systems like Thomson Reuters).
+An intelligent **Retrieval-Augmented Generation (RAG)** assistant designed to help customer support executives quickly find accurate answers from internal company knowledge.
 
-## Features
+Inspired by real-world systems used by companies like Thomson Reuters.
 
-- **Multi-source retrieval**: Knowledge Base + Historical Tickets + Release Notes
-- **Hybrid search**: Dense (FAISS vector) + Sparse (BM25) with Reciprocal Rank Fusion
-- **Source citations** on every answer
-- **Conversational Streamlit UI**
-- Fully local embeddings (no API key required for retrieval)
-- Optional OpenAI / any LangChain LLM for generative answers
+---
 
-## Project Structure
+## What is the use of this system?
+
+Customer support teams often waste time searching through:
+- Product manuals & FAQs
+- Historical support tickets
+- Release notes & known issues
+
+This system solves that problem by letting support executives **ask questions in natural language** and instantly get accurate, grounded answers with source citations.
+
+### Who is it for?
+- Customer Support Executives / Agents
+- Support Team Leads
+- Internal Helpdesk teams
+- Anyone who needs fast answers from company documents
+
+---
+
+## What will it do?
+
+When a support executive asks a question, the system will:
+
+1. **Search** across multiple knowledge sources at the same time
+2. **Retrieve** the most relevant information
+3. **Generate** a clear, professional answer
+4. **Cite** the exact sources it used
+
+### Example
+
+**Question:**  
+> How do I reset a user password?
+
+**Answer:**  
+> Go to Admin Console → Users → Select user → Reset Password.  
+> An email with a temporary link will be sent (expires in 24 hours).  
+> For SSO users, password reset must be done through the identity provider.  
+>  
+> **Sources:** Knowledge Base (product_faq.txt), Historical Tickets
+
+---
+
+## Architecture
 
 ```
-enterprise_support_rag/
-├── data/
-│   ├── knowledge_base/     # FAQs, troubleshooting guides, manuals
-│   ├── tickets/            # Anonymized historical support tickets
-│   └── release_notes/      # Product changelogs & known issues
-├── src/
-│   ├── config.py           # Settings & paths
-│   ├── document_loader.py  # Multi-source document loading + chunking
-│   ├── indexer.py          # Embedding + FAISS indexing
-│   ├── retriever.py        # Hybrid retriever (Vector + BM25 + RRF)
-│   ├── generator.py        # Answer generation with citations
-│   └── pipeline.py         # End-to-end RAG pipeline + CLI
-├── ui/
-│   └── app.py              # Streamlit chat interface
-├── vector_store/           # Persisted FAISS index
-├── requirements.txt
-└── README.md
+┌─────────────────────────────────────────────────────────────┐
+│                        User Query                           │
+│              (Support Executive asks a question)            │
+└───────────────────────────┬─────────────────────────────────┘
+                            │
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   Query Understanding                       │
+│              (Optional rewriting / expansion)               │
+└───────────────────────────┬─────────────────────────────────┘
+                            │
+                            ▼
+        ┌───────────────────┴───────────────────┐
+        │                                       │
+        ▼                                       ▼
+┌───────────────────┐               ┌───────────────────┐
+│  Vector Search    │               │   BM25 Search     │
+│  (Semantic)       │               │   (Keyword)       │
+└─────────┬─────────┘               └─────────┬─────────┘
+          │                                   │
+          └───────────────────┬───────────────┘
+                              │
+                              ▼
+                ┌─────────────────────────┐
+                │   Reciprocal Rank Fusion │
+                │   (Hybrid Ranking)       │
+                └─────────────┬───────────┘
+                              │
+                              ▼
+                ┌─────────────────────────┐
+                │   Context Assembly      │
+                │   + Source Citations    │
+                └─────────────┬───────────┘
+                              │
+                              ▼
+                ┌─────────────────────────┐
+                │   LLM Generation        │
+                │   (Local Ollama /       │
+                │    OpenAI / Fallback)   │
+                └─────────────┬───────────┘
+                              │
+                              ▼
+                ┌─────────────────────────┐
+                │   Final Answer          │
+                │   + Sources             │
+                └─────────────────────────┘
 ```
 
-## Quick Start
+### Data Sources Used
 
-### 1. Install dependencies
-```bash
-pip install -r requirements.txt
-```
+| Source              | Purpose                              |
+|---------------------|--------------------------------------|
+| Knowledge Base      | FAQs, manuals, troubleshooting guides |
+| Historical Tickets  | Real past solutions                  |
+| Release Notes       | Recent changes & known issues        |
 
-### 2. (Optional) Set OpenAI key for generative answers
-```bash
-cp .env.example .env
-# Edit .env and add OPENAI_API_KEY=sk-...
-```
+---
 
-Without an API key the system still works using extractive answers from retrieved chunks.
+## Installation Process
 
-### 3. Build the index
-```bash
-python -m src.indexer
-```
+### Prerequisites
+- Python 3.10 or higher
+- (Optional) Ollama installed with a model (recommended: `qwen2.5:7b-instruct-q4_K_M`)
+- (Optional) OpenAI API key
 
-### 4. Run a query (CLI)
-```bash
-python -m src.pipeline --query "How do I reset a user password?"
-```
+### Step-by-step Setup (Windows)
 
-Or interactive mode:
-```bash
-python -m src.pipeline
-```
+1. **Open the project folder**
+   ```powershell
+   cd "C:\Users\krave\OneDrive\Desktop\enterprise_support_rag"
+   ```
 
-### 5. Launch the Chat UI
-```bash
-streamlit run ui/app.py
-```
+2. **Create and activate virtual environment**
+   ```powershell
+   python -m venv venv
+   venv\Scripts\activate
+   ```
 
-## Sample Queries to Try
+3. **Install dependencies**
+   ```powershell
+   pip install -r requirements.txt
+   pip install langchain-ollama torchvision
+   ```
 
-- How do I reset a user password?
-- Dashboard is loading slowly, what should I check?
-- SSO login keeps redirecting in a loop
-- What are the API rate limits?
-- Recent known issues with custom branding
-- How was the password reset email delay fixed?
+4. **(Optional) Configure LLM**
+   
+   Create a `.env` file in the project root:
+   ```env
+   # For local Ollama (recommended)
+   # No key needed if using Ollama
 
-## How It Works
+   # For OpenAI (optional)
+   OPENAI_API_KEY=sk-your-key-here
+   LLM_MODEL=gpt-4o-mini
+   ```
 
-1. **Indexing**: Documents from three sources are loaded, chunked (800 tokens, 150 overlap), embedded with `all-MiniLM-L6-v2`, and stored in FAISS.
-2. **Retrieval**: Query is searched via both vector similarity and BM25. Results are fused with Reciprocal Rank Fusion (RRF).
-3. **Generation**: Retrieved chunks + metadata are passed to an LLM (or extractive fallback) to produce a grounded answer with citations.
+5. **Build the search index**
+   ```powershell
+   python -m src.indexer
+   ```
 
-## Extending the System
+6. **Run the application**
 
-- Add more documents to any `data/` subfolder and re-run `python -m src.indexer`
-- Change embedding model or chunk size in `src/config.py` or `.env`
-- Swap FAISS for Qdrant / Chroma / PGVector for production scale
-- Add query rewriting, re-ranking, or agentic routing for advanced use cases
+   **Option A – Chat UI (Recommended)**
+   ```powershell
+   streamlit run ui/app.py --server.fileWatcherType none
+   ```
+   Then open: http://localhost:8501
+
+   **Option B – Command Line**
+   ```powershell
+   python -m src.pipeline --query "How do I reset a user password?"
+   ```
+
+---
+
+## Adding Your Own Documents
+
+1. Place files in the appropriate folders:
+   - `data/knowledge_base/` → FAQs, manuals, guides
+   - `data/tickets/` → Past support tickets
+   - `data/release_notes/` → Changelogs & known issues
+
+2. Supported formats: `.txt`, `.md`, `.pdf`
+
+3. Rebuild the index:
+   ```powershell
+   python -m src.indexer
+   ```
+
+---
+
+## Tech Stack
+
+- **Framework**: LangChain
+- **Vector Store**: FAISS
+- **Embeddings**: sentence-transformers (`all-MiniLM-L6-v2`)
+- **Hybrid Search**: Vector + BM25 + Reciprocal Rank Fusion
+- **LLM**: Local Ollama (Qwen2.5) or OpenAI
+- **UI**: Streamlit
+
+---
 
 ## License
 
-MIT – free to use and modify.
+MIT License – free to use and modify.
