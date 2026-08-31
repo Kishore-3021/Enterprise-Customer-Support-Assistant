@@ -118,7 +118,7 @@ When a support executive asks a question, the system will:
 
 1. **Open the project folder**
    ```powershell
-   cd "C:\Users\krave\OneDrive\Desktop\enterprise_support_rag"
+  
    ```
 
 2. **Create and activate virtual environment**
@@ -191,7 +191,3 @@ When a support executive asks a question, the system will:
 - **UI**: Streamlit
 
 ---
-
-## License
-
-MIT License – free to use and modify.
